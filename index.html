@@ -181,7 +181,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 350;
+      z-index: 410;
       pointer-events: none;
     }
 
@@ -1173,6 +1173,726 @@
         filter: none !important;
       }
     }
+
+    /* ============ VALENTINE WEBSITE MAKER ============ */
+    .create-fab {
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 320;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(27, 10, 20, 0.82);
+      border: 1px solid rgba(255, 93, 143, 0.45);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.7), 0 0 22px -6px rgba(255, 93, 143, 0.45);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.25s var(--ease);
+    }
+
+    .create-fab:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose);
+      background: rgba(45, 14, 32, 0.94);
+      box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.75), 0 0 26px -4px rgba(255, 93, 143, 0.65);
+    }
+
+    .create-fab:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    body.maker-open .create-fab {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.maker-open {
+      overflow: hidden;
+    }
+
+    .footer-create-wrap {
+      margin-bottom: 18px;
+    }
+
+    .footer-create-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 93, 143, 0.4);
+      background: rgba(255, 93, 143, 0.09);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      white-space: nowrap;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+
+    .footer-create-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose);
+      background: rgba(255, 93, 143, 0.2);
+    }
+
+    .maker-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 360;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(80vmax 80vmax at 50% 10%, #2a0d20 0%, #10050c 58%, var(--bg-deep) 100%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease);
+    }
+
+    .maker-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .maker-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(16px, 4vw, 32px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(13, 5, 10, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .maker-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    .maker-brand em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .maker-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+
+    .maker-close-btn:hover {
+      border-color: var(--rose-soft);
+      background: rgba(255, 93, 143, 0.14);
+    }
+
+    .maker-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px clamp(14px, 4vw, 32px) 48px;
+    }
+
+    .maker-shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .maker-intro {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+
+    .maker-intro h2 {
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      line-height: 1.08;
+      margin-bottom: 6px;
+      text-wrap: balance;
+    }
+
+    .maker-intro h2 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .maker-intro p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Mobile Edit/Preview Segmented Control */
+    .maker-tabs {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 18px;
+    }
+
+    .maker-tab {
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
+    }
+
+    .maker-tab.is-active {
+      background: linear-gradient(125deg, var(--rose), #ff7ea6);
+      color: #ffffff;
+    }
+
+    .maker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .maker-panel {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 24px;
+      padding: clamp(18px, 3vw, 28px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .maker-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .maker-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .maker-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .maker-field label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+    }
+
+    .maker-field-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .maker-input,
+    .maker-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 4, 9, 0.65);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color-scheme: dark;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .maker-textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .maker-input:focus,
+    .maker-textarea:focus {
+      outline: none;
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(255, 93, 143, 0.2);
+    }
+
+    .reasons-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reasons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reason-item {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reason-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .reason-item-label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .reason-remove-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .reason-remove-btn:hover:not(:disabled) {
+      color: #ff9a9a;
+      border-color: rgba(255, 120, 120, 0.45);
+    }
+
+    .reason-remove-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .add-reason-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 214, 168, 0.4);
+      background: rgba(246, 214, 168, 0.08);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .add-reason-btn:hover:not(:disabled) {
+      background: rgba(246, 214, 168, 0.16);
+      border-color: var(--gold);
+    }
+
+    .add-reason-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .pin-optional-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pin-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .pin-toggle-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--rose);
+      cursor: pointer;
+    }
+
+    .pin-extra-fields {
+      display: none;
+      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pin-extra-fields.is-shown {
+      display: grid;
+    }
+
+    .maker-error {
+      min-height: 1.2rem;
+      font-size: 0.84rem;
+      color: #ff9a9a;
+    }
+
+    .maker-submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .maker-submit-row .btn {
+      flex: 1 1 200px;
+    }
+
+    /* Live Preview Pane */
+    .maker-preview-wrap {
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .preview-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .preview-stage {
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        radial-gradient(60% 45% at 50% 10%, rgba(255, 93, 143, 0.2), transparent 70%),
+        radial-gradient(50% 45% at 80% 90%, rgba(246, 214, 168, 0.1), transparent 70%),
+        #0d050a;
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-height: calc(100svh - 170px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pv-hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      margin-bottom: 6px;
+    }
+
+    .pv-hero-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      line-height: 1;
+      background: linear-gradient(175deg, #ffffff 12%, var(--rose-soft) 52%, var(--rose) 88%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    .pv-hero-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 30ch;
+      margin: 0 auto;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .pv-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      width: 72%;
+      margin: 0 auto;
+    }
+
+    .pv-counter {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pv-tile {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 4px;
+    }
+
+    .pv-tile strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pv-tile span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.56rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pv-still {
+      margin-top: 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+
+    .pv-reasons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pv-reason-card {
+      padding: 14px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 93, 143, 0.26);
+      background: linear-gradient(155deg, rgba(42, 14, 32, 0.9), rgba(21, 7, 17, 0.95));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 112px;
+    }
+
+    .pv-reason-tag {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      word-break: break-word;
+    }
+
+    .pv-reason-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .pv-final-msg {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--gold);
+      line-height: 1.4;
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .pv-ask-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .pv-ask-title em {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .pv-footer {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Generated Share Link View */
+    .maker-result {
+      display: none;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .maker-result.is-active {
+      display: block;
+    }
+
+    .maker-editor.is-hidden {
+      display: none;
+    }
+
+    .maker-result h3 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .maker-result h3 em {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .maker-result-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .share-url-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .share-url-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 93, 143, 0.35);
+      background: rgba(12, 4, 9, 0.72);
+      color: var(--gold);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .maker-qr-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--cream);
+      padding: 14px;
+      border-radius: 20px;
+      margin: 6px auto 22px;
+      box-shadow: 0 24px 60px -20px rgba(255, 93, 143, 0.5);
+    }
+
+    .maker-qr-card canvas {
+      display: block;
+      width: 170px;
+      height: 170px;
+    }
+
+    .maker-qr-caption {
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #4a1c31;
+    }
+
+    .maker-result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .maker-result-actions a.btn {
+      text-decoration: none;
+    }
+
+    .toast {
+      z-index: 420;
+    }
+
+    @media (max-width: 900px) {
+      .maker-tabs {
+        display: grid;
+      }
+      .maker-grid {
+        grid-template-columns: 1fr;
+      }
+      .maker-preview-wrap {
+        position: static;
+      }
+      .preview-stage {
+        max-height: none;
+      }
+      .maker-grid[data-active-tab="edit"] .maker-preview-wrap {
+        display: none;
+      }
+      .maker-grid[data-active-tab="preview"] .maker-form-panel {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .maker-row-2,
+      .pin-extra-fields,
+      .pv-reasons {
+        grid-template-columns: 1fr;
+      }
+      .share-url-wrap {
+        flex-direction: column;
+      }
+      .create-fab {
+        padding: 9px 15px;
+        font-size: 0.8rem;
+      }
+    }
   </style>
 </head>
 <body class="is-locked">
@@ -1364,16 +2084,186 @@
     </section>
   </main>
 
-  <footer>Made with ♥ by Parth for Avikaa</footer>
+  <footer>
+    <div class="footer-create-wrap">
+      <button type="button" class="footer-create-btn js-open-maker">Create Your Own ❤️</button>
+    </div>
+    <p id="footerText">Made with ♥ by Parth for Avikaa</p>
+  </footer>
+
+  <!-- Floating Create Your Own Button -->
+  <button type="button" class="create-fab js-open-maker" id="createFab" aria-label="Create your own Valentine tribute website">
+    Create Your Own ❤️
+  </button>
+
+  <!-- VALENTINE WEBSITE MAKER OVERLAY -->
+  <div class="maker-overlay" id="makerOverlay" role="dialog" aria-modal="true" aria-labelledby="makerTitle">
+    <div class="maker-header">
+      <span class="maker-brand">Valentine <em>Maker</em></span>
+      <button type="button" class="maker-close-btn" id="closeMakerBtn" aria-label="Close maker">Back</button>
+    </div>
+
+    <div class="maker-body">
+      <div class="maker-shell">
+        <!-- EDITOR + LIVE PREVIEW VIEW -->
+        <div class="maker-editor" id="makerEditor">
+          <div class="maker-intro">
+            <h2 id="makerTitle">Craft your own <em>tribute</em></h2>
+            <p>Personalise every detail below and share a unique link—no account or signup needed.</p>
+          </div>
+
+          <div class="maker-tabs" role="tablist" aria-label="Maker view">
+            <button type="button" class="maker-tab is-active" id="tabEditBtn" role="tab" aria-selected="true">Edit Details</button>
+            <button type="button" class="maker-tab" id="tabPreviewBtn" role="tab" aria-selected="false">Live Preview</button>
+          </div>
+
+          <div class="maker-grid" id="makerGrid" data-active-tab="edit">
+            <div class="maker-panel maker-form-panel">
+              <form class="maker-form" id="makerForm" novalidate>
+                <div class="maker-row-2">
+                  <div class="maker-field">
+                    <label for="mkCreator">Your Name</label>
+                    <input class="maker-input" id="mkCreator" type="text" maxlength="40" placeholder="e.g. Rohan" autocomplete="off" required />
+                  </div>
+                  <div class="maker-field">
+                    <label for="mkPartner">Special Person's Name</label>
+                    <input class="maker-input" id="mkPartner" type="text" maxlength="40" placeholder="e.g. Meera" autocomplete="off" required />
+                  </div>
+                </div>
+
+                <div class="maker-field">
+                  <label for="mkDate">Relationship Start Date</label>
+                  <input class="maker-input" id="mkDate" type="date" required />
+                  <span class="maker-field-hint">The live counter will count up from this special day.</span>
+                </div>
+
+                <div class="maker-field">
+                  <label for="mkOpening">Personalised Opening Message</label>
+                  <textarea class="maker-textarea" id="mkOpening" maxlength="220" placeholder="Write a sweet welcome line that appears under their name..."></textarea>
+                </div>
+
+                <div class="maker-field">
+                  <div class="reasons-header">
+                    <label>Why They Are Special</label>
+                    <button type="button" class="add-reason-btn" id="addReasonBtn">+ Add reason</button>
+                  </div>
+                  <span class="maker-field-hint">These appear as interactive 3D flip cards in your tribute (up to 6).</span>
+                  <div class="reasons-list" id="reasonsList"></div>
+                </div>
+
+                <div class="maker-field">
+                  <label for="mkFinal">Personalised Final Valentine Message</label>
+                  <textarea class="maker-textarea" id="mkFinal" maxlength="260" placeholder="Write the note shown right before asking Will you be my Valentine?"></textarea>
+                </div>
+
+                <div class="pin-optional-box">
+                  <label class="pin-toggle-row" for="mkPinToggle">
+                    <input type="checkbox" id="mkPinToggle" />
+                    <span>Protect with a secret PIN lock (optional)</span>
+                  </label>
+                  <div class="pin-extra-fields" id="pinExtraFields">
+                    <div class="maker-field">
+                      <label for="mkPin">Secret PIN (4–8 digits)</label>
+                      <input class="maker-input" id="mkPin" type="text" inputmode="numeric" maxlength="8" placeholder="e.g. 14022025" autocomplete="off" />
+                    </div>
+                    <div class="maker-field">
+                      <label for="mkPinHint">Hint</label>
+                      <input class="maker-input" id="mkPinHint" type="text" maxlength="90" placeholder="e.g. Our first date (DDMMYYYY)" autocomplete="off" />
+                    </div>
+                  </div>
+                </div>
+
+                <p class="maker-error" id="makerError" role="alert"></p>
+
+                <div class="maker-submit-row">
+                  <button type="submit" class="btn btn-primary" id="generateTributeBtn">Generate My Tribute</button>
+                </div>
+              </form>
+            </div>
+
+            <aside class="maker-preview-wrap" aria-label="Live preview">
+              <div class="preview-kicker">
+                <span>Live Preview</span>
+                <span>Updates instantly</span>
+              </div>
+              <div class="preview-stage">
+                <div>
+                  <p class="pv-hero-eyebrow">A Valentine's Keepsake</p>
+                  <h3 class="pv-hero-name" id="pvPartner">Your Love</h3>
+                  <p class="pv-hero-sub" id="pvOpening">With every quiet moment, shared laugh, and all my heart.</p>
+                </div>
+
+                <div class="pv-divider"></div>
+
+                <div>
+                  <p class="pv-hero-eyebrow">Time we've shared</p>
+                  <div class="pv-counter">
+                    <div class="pv-tile"><strong id="pvDays">0</strong><span>Days</span></div>
+                    <div class="pv-tile"><strong id="pvHours">00</strong><span>Hours</span></div>
+                    <div class="pv-tile"><strong id="pvMins">00</strong><span>Mins</span></div>
+                    <div class="pv-tile"><strong id="pvSecs">00</strong><span>Secs</span></div>
+                  </div>
+                  <p class="pv-still">…and still counting ♥</p>
+                </div>
+
+                <div class="pv-divider"></div>
+
+                <div>
+                  <p class="pv-hero-eyebrow">Little truths</p>
+                  <div class="pv-reasons" id="pvReasons"></div>
+                </div>
+
+                <div class="pv-divider"></div>
+
+                <div>
+                  <p class="pv-final-msg" id="pvFinal">Every day with you feels like my favorite place to be.</p>
+                  <p class="pv-ask-title">Will you be my <em>Valentine?</em></p>
+                </div>
+
+                <p class="pv-footer" id="pvFooter">Made with ♥ by You for Your Love</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- GENERATED TRIBUTE RESULT VIEW -->
+        <div class="maker-panel maker-result" id="makerResult">
+          <p class="eyebrow">Ready to share</p>
+          <h3>Your tribute is <em>live</em></h3>
+          <p class="maker-result-sub">Anyone who opens this link will see your personalised Valentine's website. Your original site stays untouched.</p>
+
+          <div class="share-url-wrap">
+            <input type="text" class="share-url-input" id="generatedUrlInput" readonly aria-label="Shareable tribute URL" />
+            <button type="button" class="btn btn-primary" id="copyMakerLinkBtn">Copy Link</button>
+          </div>
+
+          <div class="maker-qr-card">
+            <canvas id="makerQrCanvas" width="340" height="340"></canvas>
+            <p class="maker-qr-caption" id="makerQrCaption"></p>
+          </div>
+
+          <div class="maker-result-actions">
+            <button type="button" class="btn btn-ghost" id="backToEditBtn">← Edit Details</button>
+            <a class="btn btn-primary" id="openTributeLink" href="#">Open Tribute ♥</a>
+            <button type="button" class="btn btn-ghost" id="saveMakerQrBtn">Save QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script>
-    /* ============ CONFIGURATION ============ */
+    /* ============ CONFIGURATION & URL CUSTOMISATION ============ */
     const SITE_URL = "https://only-for-you-valentine-tribute.ai.studio";
 
-    const CONFIG = {
+    const ORIGINAL_CONFIG = Object.freeze({
+      creator: "Parth",
       name: "Avikaa",
+      openingLine: "From Parth, with every quiet moment, shared laugh, and all my heart.",
+      finalMessage: "Every day with you feels like my favorite place to be.",
       pin: "17072026",
       pinHint: "our day, the day we become hearts of each other",
       wrongMessages: [
@@ -1406,12 +2296,147 @@
         }
       ],
       noTexts: ["Are you sure?", "Really?", "think again", "plzzz noo"]
-    };
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parseIsoDateParts(dateStr) {
+      if (typeof dateStr !== "string") return null;
+      const m = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      const y = Number(m[1]);
+      const mo = Number(m[2]);
+      const d = Number(m[3]);
+      if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+      const check = new Date(y, mo - 1, d);
+      if (check.getFullYear() !== y || check.getMonth() !== mo - 1 || check.getDate() !== d) return null;
+      return [y, mo, d, 0, 0];
+    }
+
+    function getBasePageUrl() {
+      return window.location.href.split("?")[0].split("#")[0];
+    }
+
+    function readCustomConfigFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const isCustom = params.get("custom") === "1" || (params.has("to") && params.has("from"));
+      if (!isCustom) return null;
+
+      const creator = (params.get("from") || "").trim().slice(0, 40) || "Someone who loves you";
+      const partner = (params.get("to") || "").trim().slice(0, 40) || "My Love";
+      const sinceParts = parseIsoDateParts(params.get("date") || "") || [new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate(), 0, 0];
+      const openingLine = (params.get("open") || "").trim().slice(0, 220) || `From ${creator}, with every quiet moment, shared laugh, and all my heart.`;
+      const finalMessage = (params.get("final") || "").trim().slice(0, 260) || "Every day with you feels like my favorite place to be.";
+
+      let truths = [];
+      const rawReasons = params.get("r");
+      if (rawReasons) {
+        try {
+          const parsed = JSON.parse(rawReasons);
+          if (Array.isArray(parsed)) {
+            truths = parsed
+              .slice(0, 6)
+              .map((item, i) => {
+                if (typeof item === "string") {
+                  const text = item.trim().slice(0, 180);
+                  return text ? { tag: `Reason 0${i + 1}`, text } : null;
+                }
+                if (item && typeof item === "object") {
+                  const tag = String(item.t ?? item.tag ?? `Reason 0${i + 1}`).trim().slice(0, 38) || `Reason 0${i + 1}`;
+                  const text = String(item.x ?? item.text ?? "").trim().slice(0, 180);
+                  return text ? { tag, text } : null;
+                }
+                return null;
+              })
+              .filter(Boolean);
+          }
+        } catch {
+          truths = [];
+        }
+      }
+      if (truths.length === 0) {
+        truths = [
+          { tag: "Your smile", text: "You turn the simplest moments into memories I never want to forget." },
+          { tag: "Your warmth", text: "Every day feels lighter, calmer, and brighter just knowing you are mine." },
+          { tag: "Always you", text: "In every version of tomorrow, I would still choose your hand to hold." }
+        ];
+      }
+
+      const rawPin = (params.get("pin") || "").trim();
+      const validPin = /^\d{4,8}$/.test(rawPin) ? rawPin : "";
+      const pinHint = (params.get("hint") || "").trim().slice(0, 90) || "Enter our secret code";
+
+      return {
+        isCustom: true,
+        creator,
+        name: partner,
+        openingLine,
+        finalMessage,
+        pin: validPin,
+        pinHint,
+        wrongMessages: ORIGINAL_CONFIG.wrongMessages,
+        since: sinceParts,
+        truths,
+        quiz: [
+          {
+            q: `What is ${creator}'s favorite thing about ${partner}?`,
+            options: ["Your smile", "Your laugh", "Everything about you"],
+            answer: 2
+          },
+          {
+            q: "What makes our story the best one?",
+            options: ["Every little moment", "All our laughs", "Both of the above"],
+            answer: 2
+          },
+          {
+            q: `Who is lucky to have ${partner}?`,
+            options: [creator, "The whole world", "Definitely " + creator],
+            answer: 2
+          }
+        ],
+        noTexts: ORIGINAL_CONFIG.noTexts
+      };
+    }
+
+    const CUSTOM_CONFIG = readCustomConfigFromURL();
+    const IS_CUSTOM_MODE = Boolean(CUSTOM_CONFIG);
+    const CONFIG = CUSTOM_CONFIG || ORIGINAL_CONFIG;
+    const ACTIVE_SITE_URL = IS_CUSTOM_MODE ? window.location.href : SITE_URL;
 
     const $ = (sel) => document.querySelector(sel);
     const $$ = (sel) => Array.from(document.querySelectorAll(sel));
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isHoverDevice = window.matchMedia("(hover: hover)").matches;
+
+    if (IS_CUSTOM_MODE) {
+      document.title = `For ${CONFIG.name} — A Valentine's Keepsake`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", `A Valentine's keepsake made with love for ${CONFIG.name} by ${CONFIG.creator}.`);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute("content", `For ${CONFIG.name} — A Valentine's Keepsake`);
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute("content", `Made with love by ${CONFIG.creator}.`);
+
+      const gateSub = document.querySelector(".gate-sub");
+      if (gateSub) gateSub.textContent = `Made with love by ${CONFIG.creator}`;
+      const heroNameEl = $("#heroName");
+      if (heroNameEl) heroNameEl.setAttribute("aria-label", CONFIG.name);
+      const heroSubEl = $("#heroSub");
+      if (heroSubEl) heroSubEl.textContent = CONFIG.openingLine;
+      const questionNoteEl = document.querySelector(".question-note");
+      if (questionNoteEl) questionNoteEl.textContent = CONFIG.finalMessage;
+      const qrCaptionEl = document.querySelector(".qr-caption");
+      if (qrCaptionEl) qrCaptionEl.textContent = `${CONFIG.name} & ${CONFIG.creator} · Forever`;
+      const footerTextEl = $("#footerText");
+      if (footerTextEl) footerTextEl.textContent = `Made with ♥ by ${CONFIG.creator} for ${CONFIG.name}`;
+    }
 
     function showToast(message) {
       const toast = $("#toast");
@@ -1610,6 +2635,11 @@
       const gateOverlay = $("#gateOverlay");
 
       const PIN = CONFIG.pin;
+      if (!PIN) {
+        lockScreen.remove();
+        gateOverlay.classList.remove("is-waiting-pin");
+        return;
+      }
       let entered = "";
       let wrongCount = 0;
       let lockedOut = false;
@@ -1706,7 +2736,7 @@
       });
 
       window.addEventListener("keydown", (e) => {
-        if (!document.body.contains(lockScreen)) return;
+        if (!document.body.contains(lockScreen) || document.body.classList.contains("maker-open")) return;
         if (e.key === "Backspace" || /^\d$/.test(e.key)) {
           e.preventDefault();
           handleKey(e.key);
@@ -1718,7 +2748,7 @@
     (() => {
       const heroName = $("#heroName");
       heroName.innerHTML = Array.from(CONFIG.name)
-        .map((ch, idx) => `<span class="hero-letter" style="--idx:${idx}">${ch}</span>`)
+        .map((ch, idx) => `<span class="hero-letter" style="--idx:${idx}">${ch === " " ? "&nbsp;" : escapeHtml(ch)}</span>`)
         .join("");
 
       const gate = $("#gateOverlay");
@@ -1830,8 +2860,8 @@
                 <span class="truth-tap">Tap to reveal</span>
               </div>
               <div class="truth-face truth-back">
-                <span class="truth-tag">${item.tag}</span>
-                <p>${item.text}</p>
+                <span class="truth-tag">${escapeHtml(item.tag)}</span>
+                <p>${escapeHtml(item.text)}</p>
               </div>
             </div>
           </div>`
@@ -1901,10 +2931,10 @@
 
         panel.innerHTML = `
           <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizFill" style="transform:scaleX(${prevRatio})"></div></div>
-          <h3 class="quiz-q">${qObj.q}</h3>
+          <h3 class="quiz-q">${escapeHtml(qObj.q)}</h3>
           <div class="quiz-options">
             ${qObj.options
-              .map((opt, k) => `<button type="button" class="quiz-opt" style="--opt-i:${k}" data-opt="${k}">${opt}</button>`)
+              .map((opt, k) => `<button type="button" class="quiz-opt" style="--opt-i:${k}" data-opt="${k}">${escapeHtml(opt)}</button>`)
               .join("")}
           </div>
         `;
@@ -2165,9 +3195,27 @@
           return;
         }
 
-        const qr = qrcode(0, "M");
-        qr.addData(SITE_URL);
-        qr.make();
+        let qr = null;
+        for (const level of ["M", "L"]) {
+          try {
+            const candidate = qrcode(0, level);
+            candidate.addData(ACTIVE_SITE_URL);
+            candidate.make();
+            qr = candidate;
+            break;
+          } catch {
+            qr = null;
+          }
+        }
+
+        if (!qr) {
+          ctx.fillStyle = "#4a1c31";
+          ctx.font = "16px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Link too long for QR code", 210, 200);
+          ctx.fillText("Please use Copy link below", 210, 228);
+          return;
+        }
 
         const count = qr.getModuleCount();
         const tile = Math.floor(372 / count);
@@ -2190,8 +3238,9 @@
       }
 
       $("#saveQrBtn").addEventListener("click", () => {
+        const slug = CONFIG.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "valentine";
         const link = document.createElement("a");
-        link.download = "avikaa-valentine-qr.png";
+        link.download = `${slug}-valentine-qr.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
         showToast("QR keepsake saved ♥");
@@ -2199,12 +3248,404 @@
 
       $("#copyLinkBtn").addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(SITE_URL);
+          await navigator.clipboard.writeText(ACTIVE_SITE_URL);
           showToast("Link copied ♥");
         } catch {
           showToast("Could not copy — please copy from address bar");
         }
       });
+    })();
+
+    /* ============ 9. VALENTINE WEBSITE MAKER ============ */
+    (() => {
+      const overlay = $("#makerOverlay");
+      const closeBtn = $("#closeMakerBtn");
+      const editorView = $("#makerEditor");
+      const resultView = $("#makerResult");
+      const makerGrid = $("#makerGrid");
+      const tabEditBtn = $("#tabEditBtn");
+      const tabPreviewBtn = $("#tabPreviewBtn");
+      const form = $("#makerForm");
+
+      const creatorInput = $("#mkCreator");
+      const partnerInput = $("#mkPartner");
+      const dateInput = $("#mkDate");
+      const openingInput = $("#mkOpening");
+      const finalInput = $("#mkFinal");
+      const reasonsListEl = $("#reasonsList");
+      const addReasonBtn = $("#addReasonBtn");
+      const pinToggle = $("#mkPinToggle");
+      const pinExtraFields = $("#pinExtraFields");
+      const pinInput = $("#mkPin");
+      const pinHintInput = $("#mkPinHint");
+      const errorEl = $("#makerError");
+
+      const pvPartner = $("#pvPartner");
+      const pvOpening = $("#pvOpening");
+      const pvDays = $("#pvDays");
+      const pvHours = $("#pvHours");
+      const pvMins = $("#pvMins");
+      const pvSecs = $("#pvSecs");
+      const pvReasons = $("#pvReasons");
+      const pvFinal = $("#pvFinal");
+      const pvFooter = $("#pvFooter");
+
+      const generatedUrlInput = $("#generatedUrlInput");
+      const copyMakerLinkBtn = $("#copyMakerLinkBtn");
+      const backToEditBtn = $("#backToEditBtn");
+      const openTributeLink = $("#openTributeLink");
+      const makerQrCanvas = $("#makerQrCanvas");
+      const makerQrCaption = $("#makerQrCaption");
+      const saveMakerQrBtn = $("#saveMakerQrBtn");
+
+      const MAX_REASONS = 6;
+      let reasons = [
+        { tag: "Your smile", text: "You turn ordinary days into my favorite memories." },
+        { tag: "Your laugh", text: "Hearing you laugh is still the best sound in the world." },
+        { tag: "Your kindness", text: "Every room feels warmer the moment you walk in." },
+        { tag: "Always you", text: "I would still choose your hand in every lifetime." }
+      ];
+      let latestShareUrl = "";
+      let previewTimer = null;
+
+      function formatTodayIso() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      if (!dateInput.value) {
+        dateInput.value = formatTodayIso();
+      }
+
+      function renderReasonInputs() {
+        reasonsListEl.innerHTML = "";
+        reasons.forEach((reason, idx) => {
+          const item = document.createElement("div");
+          item.className = "reason-item";
+
+          const top = document.createElement("div");
+          top.className = "reason-item-top";
+
+          const label = document.createElement("span");
+          label.className = "reason-item-label";
+          label.textContent = `Reason 0${idx + 1}`;
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "reason-remove-btn";
+          removeBtn.textContent = "Remove";
+          removeBtn.disabled = reasons.length <= 1;
+          removeBtn.addEventListener("click", () => {
+            if (reasons.length <= 1) return;
+            reasons.splice(idx, 1);
+            renderReasonInputs();
+            updatePreview();
+          });
+
+          top.appendChild(label);
+          top.appendChild(removeBtn);
+
+          const tagInput = document.createElement("input");
+          tagInput.type = "text";
+          tagInput.className = "maker-input";
+          tagInput.maxLength = 38;
+          tagInput.placeholder = "Short label (e.g. Your smile)";
+          tagInput.value = reason.tag;
+          tagInput.addEventListener("input", () => {
+            reasons[idx].tag = tagInput.value;
+            updatePreview();
+          });
+
+          const textInput = document.createElement("input");
+          textInput.type = "text";
+          textInput.className = "maker-input";
+          textInput.maxLength = 180;
+          textInput.placeholder = "Why they are special to you...";
+          textInput.value = reason.text;
+          textInput.addEventListener("input", () => {
+            reasons[idx].text = textInput.value;
+            updatePreview();
+          });
+
+          item.appendChild(top);
+          item.appendChild(tagInput);
+          item.appendChild(textInput);
+          reasonsListEl.appendChild(item);
+        });
+
+        addReasonBtn.disabled = reasons.length >= MAX_REASONS;
+      }
+
+      function updatePreviewCounter() {
+        const parts = parseIsoDateParts(dateInput.value);
+        if (!parts) {
+          pvDays.textContent = "0";
+          pvHours.textContent = "00";
+          pvMins.textContent = "00";
+          pvSecs.textContent = "00";
+          return;
+        }
+        const start = new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0);
+        const diffMs = Math.max(0, Date.now() - start.getTime());
+        const totalSeconds = Math.floor(diffMs / 1000);
+        pvDays.textContent = String(Math.floor(totalSeconds / 86400));
+        pvHours.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+        pvMins.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+        pvSecs.textContent = String(totalSeconds % 60).padStart(2, "0");
+      }
+
+      function updatePreview() {
+        const creator = creatorInput.value.trim() || "You";
+        const partner = partnerInput.value.trim() || "Your Love";
+        const opening = openingInput.value.trim() || `From ${creator}, with every quiet moment, shared laugh, and all my heart.`;
+        const finalMsg = finalInput.value.trim() || "Every day with you feels like my favorite place to be.";
+
+        pvPartner.textContent = partner;
+        pvOpening.textContent = opening;
+        pvFinal.textContent = finalMsg;
+        pvFooter.textContent = `Made with ♥ by ${creator} for ${partner}`;
+
+        pvReasons.innerHTML = "";
+        const validReasons = reasons.filter((r) => r.tag.trim() || r.text.trim());
+        (validReasons.length ? validReasons : [{ tag: "Reason 01", text: "Add a reason why they are special." }]).forEach((r, idx) => {
+          const card = document.createElement("div");
+          card.className = "pv-reason-card";
+          const tagEl = document.createElement("span");
+          tagEl.className = "pv-reason-tag";
+          tagEl.textContent = r.tag.trim() || `Reason 0${idx + 1}`;
+          const textEl = document.createElement("p");
+          textEl.className = "pv-reason-text";
+          textEl.textContent = r.text.trim() || "Your sweet reason will appear here.";
+          card.appendChild(tagEl);
+          card.appendChild(textEl);
+          pvReasons.appendChild(card);
+        });
+
+        updatePreviewCounter();
+      }
+
+      function setActiveTab(tab) {
+        makerGrid.setAttribute("data-active-tab", tab);
+        const isEdit = tab === "edit";
+        tabEditBtn.classList.toggle("is-active", isEdit);
+        tabEditBtn.setAttribute("aria-selected", String(isEdit));
+        tabPreviewBtn.classList.toggle("is-active", !isEdit);
+        tabPreviewBtn.setAttribute("aria-selected", String(!isEdit));
+      }
+
+      function openMaker() {
+        overlay.classList.add("is-open");
+        document.body.classList.add("maker-open");
+        editorView.classList.remove("is-hidden");
+        resultView.classList.remove("is-active");
+        errorEl.textContent = "";
+        updatePreview();
+        clearInterval(previewTimer);
+        previewTimer = setInterval(updatePreviewCounter, 1000);
+      }
+
+      function closeMaker() {
+        overlay.classList.remove("is-open");
+        document.body.classList.remove("maker-open");
+        clearInterval(previewTimer);
+      }
+
+      function drawMakerQr(url) {
+        const ctx = makerQrCanvas.getContext("2d");
+        ctx.fillStyle = "#fcf4eb";
+        ctx.fillRect(0, 0, 340, 340);
+
+        if (typeof qrcode === "undefined") {
+          ctx.fillStyle = "#210917";
+          ctx.font = "16px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("QR generator offline", 170, 170);
+          return;
+        }
+
+        let qr = null;
+        for (const level of ["M", "L"]) {
+          try {
+            const candidate = qrcode(0, level);
+            candidate.addData(url);
+            candidate.make();
+            qr = candidate;
+            break;
+          } catch {
+            qr = null;
+          }
+        }
+
+        if (!qr) {
+          ctx.fillStyle = "#4a1c31";
+          ctx.font = "14px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Link too long for QR code", 170, 162);
+          ctx.fillText("Use Copy link above", 170, 186);
+          return;
+        }
+
+        const count = qr.getModuleCount();
+        const tile = Math.floor(300 / count);
+        const offset = Math.floor((340 - tile * count) / 2);
+
+        ctx.fillStyle = "#1b0a14";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect(offset + c * tile, offset + r * tile, tile, tile);
+            }
+          }
+        }
+      }
+
+      function buildShareUrl() {
+        const creator = creatorInput.value.trim();
+        const partner = partnerInput.value.trim();
+        const dateVal = dateInput.value.trim();
+        const opening = openingInput.value.trim();
+        const finalMsg = finalInput.value.trim();
+        const cleanedReasons = reasons
+          .map((r, i) => ({
+            t: r.tag.trim().slice(0, 38) || `Reason 0${i + 1}`,
+            x: r.text.trim().slice(0, 180)
+          }))
+          .filter((r) => r.x.length > 0);
+
+        if (!creator) return { error: "Please enter your name." };
+        if (!partner) return { error: "Please enter your special person's name." };
+        if (!parseIsoDateParts(dateVal)) return { error: "Please choose a valid relationship start date." };
+        if (cleanedReasons.length === 0) return { error: "Please add at least one reason why they are special." };
+
+        const params = new URLSearchParams();
+        params.set("custom", "1");
+        params.set("from", creator);
+        params.set("to", partner);
+        params.set("date", dateVal);
+        if (opening) params.set("open", opening);
+        if (finalMsg) params.set("final", finalMsg);
+        params.set("r", JSON.stringify(cleanedReasons));
+
+        if (pinToggle.checked) {
+          const pinVal = pinInput.value.trim();
+          if (!/^\d{4,8}$/.test(pinVal)) {
+            return { error: "Secret PIN must be 4 to 8 digits, or uncheck PIN protection." };
+          }
+          params.set("pin", pinVal);
+          const hintVal = pinHintInput.value.trim();
+          if (hintVal) params.set("hint", hintVal);
+        }
+
+        // Works seamlessly on GitHub Pages repository subpaths (e.g. /repo-name/)
+        const base = getBasePageUrl();
+        return { url: `${base}?${params.toString()}`, creator, partner };
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+        return ok;
+      }
+
+      $$(".js-open-maker").forEach((btn) => btn.addEventListener("click", openMaker));
+      closeBtn.addEventListener("click", closeMaker);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && overlay.classList.contains("is-open")) {
+          closeMaker();
+        }
+      });
+
+      tabEditBtn.addEventListener("click", () => setActiveTab("edit"));
+      tabPreviewBtn.addEventListener("click", () => setActiveTab("preview"));
+
+      [creatorInput, partnerInput, dateInput, openingInput, finalInput].forEach((el) => {
+        el.addEventListener("input", () => {
+          errorEl.textContent = "";
+          updatePreview();
+        });
+      });
+
+      pinToggle.addEventListener("change", () => {
+        pinExtraFields.classList.toggle("is-shown", pinToggle.checked);
+      });
+
+      pinInput.addEventListener("input", () => {
+        pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 8);
+      });
+
+      addReasonBtn.addEventListener("click", () => {
+        if (reasons.length >= MAX_REASONS) return;
+        reasons.push({ tag: "", text: "" });
+        renderReasonInputs();
+        updatePreview();
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const result = buildShareUrl();
+        if (result.error) {
+          errorEl.textContent = result.error;
+          return;
+        }
+        errorEl.textContent = "";
+        latestShareUrl = result.url;
+        generatedUrlInput.value = latestShareUrl;
+        openTributeLink.href = latestShareUrl;
+        makerQrCaption.textContent = `${result.partner} & ${result.creator} · Forever`;
+        drawMakerQr(latestShareUrl);
+
+        editorView.classList.add("is-hidden");
+        resultView.classList.add("is-active");
+        overlay.querySelector(".maker-body").scrollTop = 0;
+        fireHeartConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 45);
+      });
+
+      backToEditBtn.addEventListener("click", () => {
+        resultView.classList.remove("is-active");
+        editorView.classList.remove("is-hidden");
+      });
+
+      copyMakerLinkBtn.addEventListener("click", async () => {
+        if (!latestShareUrl) return;
+        try {
+          const ok = await copyText(latestShareUrl);
+          if (ok) {
+            showToast("Shareable link copied ♥");
+          } else {
+            generatedUrlInput.select();
+            showToast("Tap and copy the selected link");
+          }
+        } catch {
+          generatedUrlInput.select();
+          showToast("Tap and copy the selected link");
+        }
+      });
+
+      saveMakerQrBtn.addEventListener("click", () => {
+        const partnerSlug = partnerInput.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "valentine";
+        const link = document.createElement("a");
+        link.download = `${partnerSlug}-valentine-qr.png`;
+        link.href = makerQrCanvas.toDataURL("image/png");
+        link.click();
+        showToast("QR keepsake saved ♥");
+      });
+
+      renderReasonInputs();
+      updatePreview();
     })();
   </script>
 </body>
