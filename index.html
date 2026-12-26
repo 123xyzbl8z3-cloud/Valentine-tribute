@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d050a" />
+  <title>For Avikaa — A Valentine's Keepsake</title>
+  <meta name="description" content="A Valentine's keepsake made with love for Avikaa." />
+  <meta property="og:title" content="For Avikaa — A Valentine's Keepsake" />
+  <meta property="og:description" content="Only for you — a Valentine's tribute for Avikaa." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0d050a;
+      --bg-deep: #070205;
+      --plum: #1b0a14;
+      --rose: #ff5d8f;
+      --rose-soft: #ff9ebb;
+      --gold: #f6d6a8;
+      --cream: #fcf4eb;
+      --ink: #fdf6f9;
+      --muted: #c5a8b6;
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --scroll-y: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100svh;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+      height: 100svh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ============ AMBIENT PARALLAX & ATMOSPHERE ============ */
+    .aurora-layer {
+      position: fixed;
+      inset: -25vmax;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(45% 40% at 22% 28%, rgba(255, 93, 143, 0.17), transparent 70%),
+        radial-gradient(42% 45% at 78% 22%, rgba(124, 34, 98, 0.24), transparent 72%),
+        radial-gradient(48% 42% at 52% 78%, rgba(246, 214, 168, 0.09), transparent 70%);
+      filter: blur(55px);
+      animation: auroraDrift 22s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes auroraDrift {
+      0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+      50%  { transform: translate3d(3%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-2%, 4%, 0) scale(1.02); }
+    }
+
+    .parallax-depth {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .p-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      will-change: transform;
+    }
+
+    .p-orb--far {
+      width: 44vmax;
+      height: 44vmax;
+      top: -12vmax;
+      left: -14vmax;
+      background: rgba(173, 25, 79, 0.22);
+      transform: translate3d(0, calc(var(--scroll-y) * -0.05px), 0);
+    }
+
+    .p-orb--mid {
+      width: 36vmax;
+      height: 36vmax;
+      top: 38vh;
+      right: -12vmax;
+      background: rgba(94, 24, 102, 0.24);
+      transform: translate3d(0, calc(var(--scroll-y) * -0.11px), 0);
+    }
+
+    .p-orb--near {
+      width: 28vmax;
+      height: 28vmax;
+      bottom: -10vmax;
+      left: 18vw;
+      background: rgba(246, 214, 168, 0.11);
+      transform: translate3d(0, calc(var(--scroll-y) * -0.18px), 0);
+    }
+
+    #heartsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #cursorGlow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 360px;
+      height: 360px;
+      margin: -180px 0 0 -180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 93, 143, 0.15) 0%, rgba(246, 214, 168, 0.05) 35%, transparent 70%);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease);
+      will-change: transform, opacity;
+    }
+
+    #cursorGlow.active {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      #cursorGlow { display: none; }
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 350;
+      pointer-events: none;
+    }
+
+    /* ============ PIN LOCK SCREEN ============ */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 24px 16px;
+      background: radial-gradient(75vmax 75vmax at 50% 32%, #290e20 0%, #12060e 56%, var(--bg-deep) 100%);
+      transition: opacity 0.85s var(--ease), transform 0.95s var(--ease), filter 0.85s var(--ease);
+      will-change: transform, opacity, filter;
+    }
+
+    .lock-screen.is-unlocking {
+      opacity: 0;
+      transform: scale(1.12);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .lock-box {
+      width: min(390px, 100%);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 0 16px;
+      will-change: transform;
+    }
+
+    .lock-box.is-shaking {
+      animation: pinShake 0.45s var(--ease);
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .padlock-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--rose);
+      filter: drop-shadow(0 0 16px rgba(255, 93, 143, 0.55));
+      margin-bottom: 10px;
+      overflow: visible;
+    }
+
+    .padlock-shackle {
+      transform-box: fill-box;
+      transform-origin: 85% 95%;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .lock-screen.is-unlocked .padlock-shackle {
+      transform: translateY(-3px) rotate(-32deg);
+    }
+
+    .lock-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 6vw, 2.35rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .lock-hint-label {
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .lock-hint {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      color: var(--gold);
+      max-width: 310px;
+      margin-bottom: 16px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 8px;
+    }
+
+    .pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rose);
+      background: transparent;
+      transition: transform 0.28s var(--ease), background-color 0.25s var(--ease), box-shadow 0.28s var(--ease);
+      will-change: transform;
+    }
+
+    .pin-dot.is-filled {
+      background-color: var(--rose);
+      transform: scale(1.24);
+      box-shadow: 0 0 14px rgba(255, 93, 143, 0.85);
+    }
+
+    .lock-error {
+      min-height: 1.35rem;
+      font-size: 0.82rem;
+      color: var(--rose-soft);
+      margin-bottom: 6px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .lock-error.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cat-svg {
+      width: 116px;
+      height: auto;
+      display: block;
+      margin: 2px auto -10px;
+      position: relative;
+      z-index: 2;
+      overflow: visible;
+      animation: catBob 3.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .cat-heart {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: catHeartbeat 1.5s ease-in-out infinite;
+    }
+
+    .cat-tail {
+      transform-origin: 108px 94px;
+      animation: catTailSway 2.6s ease-in-out infinite;
+    }
+
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    @keyframes catHeartbeat {
+      0%, 100% { transform: scale(1); }
+      18%      { transform: scale(1.14); }
+      34%      { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    @keyframes catTailSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(11deg); }
+    }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 76px);
+      gap: 13px;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pin-key {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s var(--ease), border-color 0.25s var(--ease), background-color 0.2s var(--ease), box-shadow 0.25s var(--ease);
+      will-change: transform;
+      user-select: none;
+    }
+
+    .pin-key:hover {
+      border-color: rgba(255, 93, 143, 0.72);
+      box-shadow: 0 0 18px rgba(255, 93, 143, 0.16);
+    }
+
+    .pin-key:active,
+    .pin-key.is-pressed {
+      transform: scale(0.9);
+      background: rgba(255, 93, 143, 0.32);
+      border-color: var(--rose);
+    }
+
+    .pin-key--empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pin-key--del {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.25rem;
+    }
+
+    @media (max-height: 780px) {
+      .padlock-icon { display: none; }
+      .lock-title { font-size: 1.75rem; margin-bottom: 4px; }
+      .lock-hint { font-size: 0.98rem; margin-bottom: 10px; }
+      .cat-svg { width: 96px; margin-bottom: -8px; }
+      .pin-pad {
+        grid-template-columns: repeat(3, 64px);
+        gap: 10px;
+      }
+      .pin-key {
+        width: 64px;
+        height: 64px;
+        font-size: 1.45rem;
+      }
+      .pin-key--del { font-size: 1.1rem; }
+    }
+
+    /* ============ TAP-TO-OPEN GATE ============ */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px;
+      background: radial-gradient(65vmax 65vmax at 50% 45%, #2b0d1f 0%, #11050c 60%, var(--bg-deep) 100%);
+      clip-path: circle(150% at 50% 50%);
+      opacity: 1;
+      transition: clip-path 1.1s var(--ease), opacity 0.85s var(--ease);
+      will-change: clip-path, opacity;
+      cursor: pointer;
+    }
+
+    .gate-overlay.is-waiting-pin {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gate-overlay.is-opening {
+      clip-path: circle(0% at 50% 50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gate-heart-btn {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(255, 93, 143, 0.24), rgba(255, 93, 143, 0.05) 70%);
+      border: 1px solid rgba(255, 93, 143, 0.45);
+      box-shadow: 0 0 45px rgba(255, 93, 143, 0.35);
+      animation: gateHeartbeat 1.55s ease-in-out infinite;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .gate-heart-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .gate-heart-btn svg {
+      width: 52px;
+      height: 52px;
+      fill: var(--rose);
+      filter: drop-shadow(0 0 18px rgba(255, 93, 143, 0.8));
+    }
+
+    @keyframes gateHeartbeat {
+      0%, 100% { transform: scale(1); }
+      16%      { transform: scale(1.11); }
+      32%      { transform: scale(1); }
+      48%      { transform: scale(1.07); }
+    }
+
+    .gate-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .gate-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ============ MAIN CONTENT & SECTIONS ============ */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+
+    section {
+      position: relative;
+      min-height: 100svh;
+      padding: clamp(72px, 12vh, 120px) 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .container {
+      width: min(980px, 100%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 7vw, 4.2rem);
+      line-height: 1.06;
+      margin-bottom: 36px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    /* Scroll Reveal */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(50px);
+      filter: blur(8px);
+      transition: opacity 0.95s var(--ease), transform 0.95s var(--ease), filter 0.95s var(--ease);
+      transition-delay: var(--delay, 0s);
+      will-change: transform, opacity, filter;
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* ============ HERO ============ */
+    .hero-section {
+      min-height: 100svh;
+      padding-top: 60px;
+      padding-bottom: 90px;
+    }
+
+    .hero-inner {
+      transform: translate3d(0, calc(var(--scroll-y) * 0.14px), 0);
+      will-change: transform;
+    }
+
+    .hero-eyebrow {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+
+    body.hero-ready .hero-eyebrow {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(4.2rem, 19vw, 10.5rem);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 8px 0 18px;
+    }
+
+    .hero-letter {
+      display: inline-block;
+      background: linear-gradient(175deg, #ffffff 12%, var(--rose-soft) 52%, var(--rose) 88%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(42px) rotate(9deg);
+      filter: blur(12px);
+      will-change: transform, opacity, filter;
+    }
+
+    body.hero-ready .hero-letter {
+      animation: heroLetterIn 1.05s var(--ease) forwards;
+      animation-delay: calc(0.18s + var(--idx) * 90ms);
+    }
+
+    @keyframes heroLetterIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+        filter: blur(0);
+      }
+    }
+
+    .hero-sub {
+      max-width: 30rem;
+      margin: 0 auto;
+      font-size: clamp(0.98rem, 2.5vw, 1.15rem);
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s var(--ease) 0.85s, transform 1s var(--ease) 0.85s;
+    }
+
+    body.hero-ready .hero-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 1s var(--ease) 1.25s;
+    }
+
+    body.hero-ready .scroll-indicator {
+      opacity: 1;
+    }
+
+    .scroll-indicator-text {
+      font-size: 0.62rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--rose), transparent);
+      transform-origin: top;
+      animation: scrollLineAnim 2s var(--ease) infinite;
+    }
+
+    @keyframes scrollLineAnim {
+      0%   { transform: scaleY(0); opacity: 0; }
+      45%  { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+
+    /* ============ TIME TOGETHER COUNTER ============ */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: min(760px, 100%);
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .counter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .time-tile {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 34px) 12px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .time-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 93, 143, 0.16), transparent 72%);
+      pointer-events: none;
+    }
+
+    .time-value {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.4rem, 8vw, 4.4rem);
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      min-height: 1em;
+    }
+
+    .digit {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .digit.is-ticking {
+      animation: digitTick 0.48s var(--ease);
+    }
+
+    @keyframes digitTick {
+      0% {
+        opacity: 0;
+        transform: translateY(-16px);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .time-label {
+      position: relative;
+      display: block;
+      margin-top: 10px;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .still-counting {
+      margin-top: 28px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    /* ============ LITTLE TRUTHS CARDS ============ */
+    .truths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      width: min(960px, 100%);
+      margin: 0 auto;
+    }
+
+    .truth-card {
+      height: 290px;
+      perspective: 1100px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s var(--ease);
+      will-change: transform;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .truth-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.85s var(--ease);
+      will-change: transform;
+    }
+
+    .truth-card.is-flipped .truth-inner {
+      transform: rotateY(180deg);
+    }
+
+    .truth-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+    }
+
+    .truth-front {
+      background: linear-gradient(155deg, rgba(255, 93, 143, 0.18), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(14px);
+    }
+
+    .truth-front::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+      transform: translateX(-110%) rotate(8deg);
+      transition: transform 0.85s var(--ease);
+      pointer-events: none;
+    }
+
+    .truth-card:hover .truth-front::after {
+      transform: translateX(110%) rotate(8deg);
+    }
+
+    .truth-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 3.8rem;
+      line-height: 1;
+      color: var(--rose-soft);
+    }
+
+    .truth-tap {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .truth-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #2a0e20 0%, #150711 100%);
+      border-color: rgba(255, 93, 143, 0.32);
+    }
+
+    .truth-back p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.42rem;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .truth-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ============ QUIZ ============ */
+    .glass-panel {
+      width: min(620px, 100%);
+      margin: 0 auto;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: clamp(22px, 5vw, 38px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .quiz-progress-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.65s var(--ease);
+      will-change: transform;
+    }
+
+    .quiz-q {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 4.5vw, 2.15rem);
+      line-height: 1.25;
+      margin-bottom: 22px;
+      color: var(--ink);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 11px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.98rem;
+      color: var(--ink);
+      text-align: center;
+      min-height: 48px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: optSlideIn 0.55s var(--ease) forwards;
+      animation-delay: calc(var(--opt-i) * 80ms);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      will-change: transform, opacity;
+    }
+
+    @keyframes optSlideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--rose-soft);
+      background: rgba(255, 93, 143, 0.12);
+    }
+
+    .quiz-opt.is-correct {
+      background: rgba(74, 222, 128, 0.18);
+      border-color: #4ade80;
+      box-shadow: 0 0 22px rgba(74, 222, 128, 0.32);
+    }
+
+    .quiz-opt.is-wrong {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: #f87171;
+      animation: pinShake 0.42s var(--ease);
+    }
+
+    .quiz-result-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 1rem;
+    }
+
+    /* ============ CATCH THE HEARTS GAME ============ */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .game-hud strong {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .game-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(8, 2, 6, 0.55);
+      margin-bottom: 18px;
+    }
+
+    #heartsGame {
+      display: block;
+      width: 100%;
+      height: 330px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* ============ BUTTONS ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), opacity 0.28s var(--ease), background-color 0.28s var(--ease);
+      will-change: transform;
+    }
+
+    .btn-primary {
+      background: linear-gradient(125deg, var(--rose), #ff7ea6);
+      color: #ffffff;
+      box-shadow: 0 12px 34px -10px rgba(255, 93, 143, 0.75);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px -8px rgba(255, 93, 143, 0.95);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--rose-soft);
+      background: rgba(255, 93, 143, 0.1);
+    }
+
+    /* ============ THE QUESTION ============ */
+    .question-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 4vw, 1.95rem);
+      color: var(--gold);
+      max-width: 34rem;
+      margin: 0 auto 24px;
+      line-height: 1.45;
+    }
+
+    .question-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      min-height: 160px;
+      width: min(560px, 100%);
+      margin: 0 auto;
+    }
+
+    #yesBtn {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+    }
+
+    #noBtn {
+      position: relative;
+      z-index: 3;
+      transition: transform 0.42s var(--ease), opacity 0.42s var(--ease);
+    }
+
+    #noBtn.is-gone {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ============ KEEPSAKE QR ============ */
+    .keepsake-section {
+      display: none;
+    }
+
+    .keepsake-section.is-visible {
+      display: flex;
+    }
+
+    .keepsake-heading {
+      font-size: clamp(3.4rem, 13vw, 7rem);
+      line-height: 1;
+      margin-bottom: 28px;
+      background: linear-gradient(180deg, #ffffff 10%, var(--rose) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .qr-card {
+      background: var(--cream);
+      padding: 18px;
+      border-radius: 26px;
+      box-shadow: 0 36px 80px -22px rgba(255, 93, 143, 0.55);
+      animation: qrFloat 5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .qr-card canvas {
+      display: block;
+      width: 210px;
+      height: 210px;
+    }
+
+    .qr-caption {
+      margin-top: 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #4a1c31;
+    }
+
+    @keyframes qrFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-12px) rotate(-1deg); }
+    }
+
+    .keepsake-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 36px 20px 56px;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ============ TOAST ============ */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 26px);
+      opacity: 0;
+      background: var(--cream);
+      color: #210917;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      z-index: 400;
+      pointer-events: none;
+      transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+    }
+
+    .toast.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ============ REDUCED MOTION ============ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      [data-reveal], .hero-letter, .hero-eyebrow, .hero-sub, .scroll-indicator, .quiz-opt {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="is-locked">
+
+  <!-- Ambient & Parallax Background Layers -->
+  <div class="aurora-layer" aria-hidden="true"></div>
+  <div class="parallax-depth" aria-hidden="true">
+    <div class="p-orb p-orb--far"></div>
+    <div class="p-orb p-orb--mid"></div>
+    <div class="p-orb p-orb--near"></div>
+  </div>
+  <canvas id="heartsCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- 0. PIN-PAD LOCK SCREEN -->
+  <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-box" id="lockBox">
+      <svg class="padlock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="padlock-shackle" d="M7 11V7a5 5 0 0 1 10 0v4" />
+        <rect x="4" y="11" width="16" height="10" rx="3" />
+        <circle cx="12" cy="16" r="1.2" fill="currentColor" />
+      </svg>
+
+      <h2 class="lock-title" id="lockTitle">Only for you</h2>
+      <p class="lock-hint-label">HINT</p>
+      <p class="lock-hint" id="lockHint"></p>
+
+      <div class="pin-dots" id="pinDots" aria-live="polite"></div>
+      <p class="lock-error" id="lockError" role="status"></p>
+
+      <!-- Cute Cat Hugging Pink Heart -->
+      <svg class="cat-svg" viewBox="0 0 140 114" aria-hidden="true">
+        <path class="cat-tail" d="M108 94c24 0 30-28 11-36" fill="none" stroke="#f2d2b5" stroke-width="8.5" stroke-linecap="round" />
+        <ellipse cx="70" cy="92" rx="38" ry="23" fill="#f7e2ce" />
+        <!-- Ears -->
+        <path d="M36 44 L40 13 L62 32 Z" fill="#f7e2ce" />
+        <path d="M104 44 L100 13 L78 32 Z" fill="#f7e2ce" />
+        <path d="M43 36 L46 21 L56 30 Z" fill="#ffb3c6" />
+        <path d="M97 36 L94 21 L84 30 Z" fill="#ffb3c6" />
+        <!-- Head -->
+        <ellipse cx="70" cy="53" rx="36" ry="30" fill="#fdeedd" />
+        <!-- Happy closed eyes -->
+        <path d="M49 50 q6-7 12 0 M79 50 q6-7 12 0" stroke="#3a1c29" stroke-width="2.8" fill="none" stroke-linecap="round" />
+        <!-- Blush cheeks -->
+        <circle cx="46" cy="60" r="5.5" fill="#ffb3c6" opacity="0.78" />
+        <circle cx="94" cy="60" r="5.5" fill="#ffb3c6" opacity="0.78" />
+        <!-- Nose & mouth -->
+        <path d="M66 58 h8 l-4 4.5 z" fill="#ff7fa4" />
+        <path d="M70 62.5 q-3.5 4.8 -8 2.2 M70 62.5 q3.5 4.8 8 2.2" stroke="#3a1c29" stroke-width="1.7" fill="none" stroke-linecap="round" />
+        <!-- Whiskers -->
+        <path d="M31 56 l-14-3 M31 62 l-14 3 M109 56 l14-3 M109 62 l14 3" stroke="#d5b396" stroke-width="1.5" stroke-linecap="round" />
+        <!-- Pink heart -->
+        <g class="cat-heart">
+          <path d="M70 108 C52 96 46 88 46 80 c0-6 4-10 9-10 5 0 11 3 15 8 4-5 10-8 15-8 5 0 9 4 9 10 0 8-6 16-24 28 z" fill="#ff5d8f" />
+          <path d="M56 76 q2-4 6-3" stroke="#ffd2e1" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        </g>
+        <!-- Paws -->
+        <ellipse cx="50" cy="94" rx="9" ry="7.2" fill="#fdeedd" />
+        <ellipse cx="90" cy="94" rx="9" ry="7.2" fill="#fdeedd" />
+      </svg>
+
+      <div class="pin-pad" id="pinPad"></div>
+    </div>
+  </div>
+
+  <!-- 1. TAP-TO-OPEN GATE -->
+  <div class="gate-overlay is-waiting-pin" id="gateOverlay" role="button" tabindex="0" aria-label="Tap to open your Valentine's tribute">
+    <div class="gate-heart-btn" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </div>
+    <p class="gate-label">Tap to open</p>
+    <p class="gate-sub">Made with love by Parth</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- 2. HERO -->
+    <section class="hero-section" id="heroSection">
+      <div class="container hero-inner">
+        <p class="eyebrow hero-eyebrow">A Valentine's Keepsake</p>
+        <h1 class="hero-name" id="heroName" aria-label="Avikaa"></h1>
+        <p class="hero-sub" id="heroSub">
+          From Parth, with every quiet moment, shared laugh, and all my heart.
+        </p>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-indicator-text">Scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- 3. TIME TOGETHER COUNTER -->
+    <section id="togetherSection">
+      <div class="container">
+        <p class="eyebrow" data-reveal>Since the day we met</p>
+        <h2 class="section-title" data-reveal style="--delay: 0.08s">Time we've <em>shared</em></h2>
+        <div class="counter-grid" data-reveal style="--delay: 0.16s">
+          <div class="time-tile">
+            <span class="time-value" id="daysVal">0</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-tile">
+            <span class="time-value" id="hoursVal">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-tile">
+            <span class="time-value" id="minsVal">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="time-tile">
+            <span class="time-value" id="secsVal">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </div>
+        <p class="still-counting" data-reveal style="--delay: 0.28s">…and still counting ♥</p>
+      </div>
+    </section>
+
+    <!-- 4. LITTLE TRUTHS -->
+    <section id="truthsSection">
+      <div class="container">
+        <p class="eyebrow" data-reveal>Little truths</p>
+        <h2 class="section-title" data-reveal style="--delay: 0.08s">Things I adore about <em>you</em></h2>
+        <div class="truths-grid" id="truthsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. QUIZ -->
+    <section id="quizSection">
+      <div class="container">
+        <p class="eyebrow" data-reveal>Us</p>
+        <h2 class="section-title" data-reveal style="--delay: 0.08s">How well do you <em>remember?</em></h2>
+        <div class="glass-panel" id="quizPanel" data-reveal style="--delay: 0.16s"></div>
+      </div>
+    </section>
+
+    <!-- 6. CATCH THE HEARTS -->
+    <section id="gameSection">
+      <div class="container">
+        <p class="eyebrow" data-reveal>Mini game</p>
+        <h2 class="section-title" data-reveal style="--delay: 0.08s">Catch the <em>hearts</em></h2>
+        <div class="glass-panel" data-reveal style="--delay: 0.16s">
+          <div class="game-hud">
+            <span>Score <strong id="gameScore">0</strong></span>
+            <span>Gold = +3 ♥</span>
+            <span>Time <strong id="gameTimer">20</strong>s</span>
+          </div>
+          <div class="game-frame">
+            <canvas id="heartsGame"></canvas>
+          </div>
+          <button class="btn btn-primary" id="startGameBtn" type="button">Start 20s game</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THE QUESTION -->
+    <section id="questionSection">
+      <div class="container">
+        <p class="eyebrow" data-reveal>One last question</p>
+        <p class="question-note" data-reveal style="--delay: 0.08s">
+          Every day with you feels like my favorite place to be.
+        </p>
+        <h2 class="section-title" data-reveal style="--delay: 0.14s">Will you be my <em>Valentine?</em></h2>
+        <div class="question-stage" id="questionStage" data-reveal style="--delay: 0.22s">
+          <button class="btn btn-primary" id="yesBtn" type="button">Yes, always ♥</button>
+          <button class="btn btn-ghost" id="noBtn" type="button">No</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. KEEPSAKE QR -->
+    <section class="keepsake-section" id="keepsakeSection">
+      <div class="container" style="display:flex;flex-direction:column;align-items:center;">
+        <p class="eyebrow">She said</p>
+        <h2 class="keepsake-heading">Yes ♥</h2>
+        <div class="qr-card">
+          <canvas id="qrCanvas" width="420" height="420"></canvas>
+          <p class="qr-caption">Avikaa &amp; Parth · Forever</p>
+        </div>
+        <div class="keepsake-actions">
+          <button class="btn btn-primary" id="saveQrBtn" type="button">Save QR</button>
+          <button class="btn btn-ghost" id="copyLinkBtn" type="button">Copy link</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with ♥ by Parth for Avikaa</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script>
+    /* ============ CONFIGURATION ============ */
+    const SITE_URL = "https://only-for-you-valentine-tribute.ai.studio";
+
+    const CONFIG = {
+      name: "Avikaa",
+      pin: "17072026",
+      pinHint: "our day, the day we become hearts of each other",
+      wrongMessages: [
+        "Not quite… think of our day ♥",
+        "Close your eyes and remember",
+        "Try again, my love"
+      ],
+      since: [2026, 7, 17, 0, 0], // [year, month, day, hour, minute]
+      truths: [
+        { tag: "Your favorite hue", text: "Even the calmest shades of blue look brighter whenever you are around." },
+        { tag: "Rare & unforgettable", text: "Like a black rose, there is no one else in the world quite like you." },
+        { tag: "Comfort & warmth", text: "Nothing beats sharing creamy white sauce pasta and endless stories with you." },
+        { tag: "Always you", text: "In every version of tomorrow, I would still choose your hand to hold." }
+      ],
+      quiz: [
+        {
+          q: "What is my favorite thing to call you on chat?",
+          options: ["short", "darling", "mommy"],
+          answer: 1
+        },
+        {
+          q: "What was my first gift to you?",
+          options: ["perfume", "paper cat", "paper squirrel"],
+          answer: 1
+        },
+        {
+          q: "Who gets angry faster?",
+          options: ["you", "me"],
+          answer: 0
+        }
+      ],
+      noTexts: ["Are you sure?", "Really?", "think again", "plzzz noo"]
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isHoverDevice = window.matchMedia("(hover: hover)").matches;
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("is-shown");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("is-shown"), 2400);
+    }
+
+    function drawHeartPath(ctx, x, y, size) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + size * 0.32);
+      ctx.bezierCurveTo(x, y, x - size * 0.52, y, x - size * 0.52, y + size * 0.3);
+      ctx.bezierCurveTo(x - size * 0.52, y + size * 0.65, x, y + size * 0.88, x, y + size);
+      ctx.bezierCurveTo(x, y + size * 0.88, x + size * 0.52, y + size * 0.65, x + size * 0.52, y + size * 0.3);
+      ctx.bezierCurveTo(x + size * 0.52, y, x, y, x, y + size * 0.32);
+    }
+
+    /* ============ CONFETTI / HEART BURSTS ============ */
+    const confettiCanvas = $("#confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    let confettiParts = [];
+    let confettiActive = false;
+
+    function resizeConfetti() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+      confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+      confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeConfetti();
+    window.addEventListener("resize", resizeConfetti);
+
+    function fireHeartConfetti(x, y, count = 48) {
+      if (prefersReducedMotion) return;
+      const palette = ["#ff5d8f", "#ff9ebb", "#f6d6a8", "#ffffff", "#e066a3"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.8 + Math.random() * 9.5;
+        confettiParts.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.2,
+          size: 8 + Math.random() * 12,
+          rot: (Math.random() - 0.5) * 0.6,
+          vRot: (Math.random() - 0.5) * 0.08,
+          color: palette[i % palette.length],
+          alpha: 1,
+          isHeart: Math.random() < 0.78
+        });
+      }
+      if (!confettiActive) {
+        confettiActive = true;
+        requestAnimationFrame(loopConfetti);
+      }
+    }
+
+    function loopConfetti() {
+      confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const p of confettiParts) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.21;
+        p.vx *= 0.985;
+        p.rot += p.vRot;
+        p.alpha -= 0.011;
+        if (p.alpha <= 0) continue;
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        if (p.isHeart) {
+          drawHeartPath(confettiCtx, 0, -p.size * 0.5, p.size);
+          confettiCtx.fill();
+        } else {
+          confettiCtx.fillRect(-p.size * 0.25, -p.size * 0.15, p.size * 0.5, p.size * 0.3);
+        }
+        confettiCtx.restore();
+      }
+      confettiParts = confettiParts.filter((p) => p.alpha > 0 && p.y < window.innerHeight + 50);
+      if (confettiParts.length > 0) {
+        requestAnimationFrame(loopConfetti);
+      } else {
+        confettiActive = false;
+        confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    /* ============ BACKGROUND FLOATING HEARTS + PARALLAX ============ */
+    (() => {
+      const canvas = $("#heartsCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let hearts = [];
+
+      function initHearts() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = width < 640 ? 22 : 36;
+        if (hearts.length === 0) {
+          for (let i = 0; i < count; i++) {
+            const depth = 0.25 + (i % 3) * 0.35 + Math.random() * 0.2;
+            hearts.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              size: 7 + depth * 12,
+              vy: 0.18 + depth * 0.36,
+              swayAmp: 10 + depth * 14,
+              swayPhase: Math.random() * Math.PI * 2,
+              depth,
+              alpha: 0.05 + depth * 0.09,
+              gold: i % 7 === 0
+            });
+          }
+        }
+      }
+
+      initHearts();
+      window.addEventListener("resize", initHearts);
+
+      let lastScroll = window.scrollY;
+      function updateScrollVar() {
+        lastScroll = window.scrollY;
+        document.documentElement.style.setProperty("--scroll-y", String(lastScroll));
+      }
+      window.addEventListener("scroll", updateScrollVar, { passive: true });
+      updateScrollVar();
+
+      function render(now) {
+        ctx.clearRect(0, 0, width, height);
+        const t = now * 0.001;
+        for (const h of hearts) {
+          if (!prefersReducedMotion) {
+            h.y -= h.vy;
+            if (h.y < -30) {
+              h.y = height + 30;
+              h.x = Math.random() * width;
+            }
+          }
+          const parallaxY = -lastScroll * (0.04 + h.depth * 0.12);
+          const drawY = (((h.y + parallaxY) % (height + 60)) + (height + 60)) % (height + 60) - 30;
+          const drawX = h.x + Math.sin(t * 0.7 + h.swayPhase) * h.swayAmp;
+
+          ctx.globalAlpha = h.alpha;
+          ctx.fillStyle = h.gold ? "#f6d6a8" : "#ff5d8f";
+          drawHeartPath(ctx, drawX, drawY, h.size);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (!prefersReducedMotion) requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+
+    /* ============ CURSOR GLOW ============ */
+    if (isHoverDevice && !prefersReducedMotion) {
+      const glow = $("#cursorGlow");
+      let gx = window.innerWidth / 2;
+      let gy = window.innerHeight / 2;
+      let tx = gx;
+      let ty = gy;
+
+      window.addEventListener("pointermove", (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        glow.classList.add("active");
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", () => glow.classList.remove("active"));
+
+      (function animateGlow() {
+        gx += (tx - gx) * 0.14;
+        gy += (ty - gy) * 0.14;
+        glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+        requestAnimationFrame(animateGlow);
+      })();
+    }
+
+    /* ============ 0. PIN-PAD LOCK SCREEN ============ */
+    (() => {
+      const lockScreen = $("#lockScreen");
+      const lockBox = $("#lockBox");
+      const lockHint = $("#lockHint");
+      const pinDots = $("#pinDots");
+      const lockError = $("#lockError");
+      const pinPad = $("#pinPad");
+      const gateOverlay = $("#gateOverlay");
+
+      const PIN = CONFIG.pin;
+      let entered = "";
+      let wrongCount = 0;
+      let lockedOut = false;
+
+      lockHint.textContent = `(${CONFIG.pinHint})`;
+      pinDots.innerHTML = Array.from({ length: PIN.length }, () => `<span class="pin-dot"></span>`).join("");
+
+      const layout = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"];
+      pinPad.innerHTML = layout
+        .map((key) => {
+          if (key === "") return `<span class="pin-key pin-key--empty" aria-hidden="true"></span>`;
+          const isDel = key === "⌫";
+          return `<button type="button" class="pin-key ${isDel ? "pin-key--del" : ""}" data-key="${key}" aria-label="${isDel ? "Backspace" : key}">${key}</button>`;
+        })
+        .join("");
+
+      function renderDots() {
+        const dots = pinDots.children;
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle("is-filled", i < entered.length);
+        }
+      }
+
+      function flashKey(key) {
+        const btn = pinPad.querySelector(`[data-key="${key}"]`);
+        if (!btn) return;
+        btn.classList.add("is-pressed");
+        setTimeout(() => btn.classList.remove("is-pressed"), 140);
+      }
+
+      function verifyPin() {
+        if (entered === PIN) {
+          lockedOut = true;
+          lockError.classList.remove("is-visible");
+          lockScreen.classList.add("is-unlocked");
+
+          setTimeout(() => {
+            fireHeartConfetti(window.innerWidth / 2, window.innerHeight / 2, 65);
+            lockScreen.classList.add("is-unlocking");
+            gateOverlay.classList.remove("is-waiting-pin");
+          }, prefersReducedMotion ? 50 : 420);
+
+          setTimeout(() => {
+            lockScreen.remove();
+          }, prefersReducedMotion ? 100 : 1350);
+        } else {
+          lockedOut = true;
+          const msg = CONFIG.wrongMessages[wrongCount % CONFIG.wrongMessages.length];
+          wrongCount++;
+          lockError.textContent = msg;
+          lockError.classList.add("is-visible");
+
+          lockBox.classList.remove("is-shaking");
+          void lockBox.offsetWidth;
+          lockBox.classList.add("is-shaking");
+
+          if (navigator.vibrate) {
+            navigator.vibrate([70, 40, 70]);
+          }
+
+          setTimeout(() => {
+            entered = "";
+            renderDots();
+            lockedOut = false;
+          }, 340);
+        }
+      }
+
+      function handleKey(key) {
+        if (lockedOut || !document.body.contains(lockScreen)) return;
+        if (key === "⌫" || key === "Backspace") {
+          flashKey("⌫");
+          entered = entered.slice(0, -1);
+          renderDots();
+          return;
+        }
+        if (/^\d$/.test(key) && entered.length < PIN.length) {
+          flashKey(key);
+          entered += key;
+          renderDots();
+          if (entered.length === PIN.length) {
+            lockedOut = true;
+            setTimeout(() => {
+              lockedOut = false;
+              verifyPin();
+            }, 200);
+          }
+        }
+      }
+
+      pinPad.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-key]");
+        if (btn) handleKey(btn.dataset.key);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (!document.body.contains(lockScreen)) return;
+        if (e.key === "Backspace" || /^\d$/.test(e.key)) {
+          e.preventDefault();
+          handleKey(e.key);
+        }
+      });
+    })();
+
+    /* ============ 1. TAP-TO-OPEN GATE & 2. HERO SETUP ============ */
+    (() => {
+      const heroName = $("#heroName");
+      heroName.innerHTML = Array.from(CONFIG.name)
+        .map((ch, idx) => `<span class="hero-letter" style="--idx:${idx}">${ch}</span>`)
+        .join("");
+
+      const gate = $("#gateOverlay");
+      let opened = false;
+
+      function openGate() {
+        if (opened || gate.classList.contains("is-waiting-pin")) return;
+        opened = true;
+        fireHeartConfetti(window.innerWidth / 2, window.innerHeight / 2, 55);
+        gate.classList.add("is-opening");
+        document.body.classList.remove("is-locked");
+        document.body.classList.add("hero-ready");
+
+        setTimeout(() => {
+          gate.remove();
+        }, prefersReducedMotion ? 50 : 1150);
+      }
+
+      gate.addEventListener("click", openGate);
+      gate.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openGate();
+        }
+      });
+    })();
+
+    /* ============ SCROLL REVEAL ============ */
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.18 }
+    );
+    $$("[data-reveal]").forEach((el) => revealObserver.observe(el));
+
+    /* ============ 3. TIME TOGETHER COUNTER (COUNT UP) ============ */
+    (() => {
+      const [yr, mo, dy, hr = 0, mn = 0] = CONFIG.since;
+      const startDate = new Date(yr, mo - 1, dy, hr, mn, 0, 0);
+
+      const els = {
+        days: $("#daysVal"),
+        hours: $("#hoursVal"),
+        mins: $("#minsVal"),
+        secs: $("#secsVal")
+      };
+
+      const prevStrings = { days: "", hours: "", mins: "", secs: "" };
+
+      function renderDigits(key, nextStr) {
+        const container = els[key];
+        const prevStr = prevStrings[key];
+        if (prevStr === nextStr) return;
+
+        // Rebuild digit spans if length changed, otherwise update only changed digits
+        if (prevStr.length !== nextStr.length) {
+          container.innerHTML = Array.from(nextStr)
+            .map((ch) => `<span class="digit is-ticking">${ch}</span>`)
+            .join("");
+        } else {
+          const spans = container.children;
+          for (let i = 0; i < nextStr.length; i++) {
+            if (nextStr[i] !== prevStr[i]) {
+              const span = spans[i];
+              span.textContent = nextStr[i];
+              span.classList.remove("is-ticking");
+              void span.offsetWidth;
+              span.classList.add("is-ticking");
+            }
+          }
+        }
+        prevStrings[key] = nextStr;
+      }
+
+      function updateCounter() {
+        const diffMs = Math.max(0, Date.now() - startDate.getTime());
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+
+        renderDigits("days", String(days));
+        renderDigits("hours", String(hours).padStart(2, "0"));
+        renderDigits("mins", String(mins).padStart(2, "0"));
+        renderDigits("secs", String(secs).padStart(2, "0"));
+      }
+
+      updateCounter();
+      setInterval(updateCounter, 1000);
+    })();
+
+    /* ============ 4. LITTLE TRUTHS CARDS ============ */
+    (() => {
+      const grid = $("#truthsGrid");
+      grid.innerHTML = CONFIG.truths
+        .map(
+          (item, i) => `
+          <div class="truth-card" data-reveal style="--delay:${0.1 + i * 0.09}s" tabindex="0" role="button" aria-pressed="false" aria-label="Little truth ${i + 1}: tap to flip">
+            <div class="truth-inner">
+              <div class="truth-face truth-front">
+                <span class="truth-num">0${i + 1}</span>
+                <span class="truth-tap">Tap to reveal</span>
+              </div>
+              <div class="truth-face truth-back">
+                <span class="truth-tag">${item.tag}</span>
+                <p>${item.text}</p>
+              </div>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      $$(".truth-card").forEach((card) => {
+        revealObserver.observe(card);
+
+        const toggleFlip = () => {
+          const flipped = card.classList.toggle("is-flipped");
+          card.setAttribute("aria-pressed", String(flipped));
+        };
+
+        card.addEventListener("click", toggleFlip);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+
+        if (isHoverDevice && !prefersReducedMotion) {
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(1000px) rotateX(${(-py * 12).toFixed(2)}deg) rotateY(${(px * 12).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        }
+      });
+    })();
+
+    /* ============ 5. QUIZ ============ */
+    (() => {
+      const panel = $("#quizPanel");
+      let idx = 0;
+      let score = 0;
+
+      function renderQuiz() {
+        const total = CONFIG.quiz.length;
+        if (idx >= total) {
+          const perfect = score === total;
+          panel.innerHTML = `
+            <div class="quiz-progress-track"><div class="quiz-progress-fill" style="transform:scaleX(1)"></div></div>
+            <h3 class="quiz-q">You scored ${score} out of ${total} ♥</h3>
+            <p class="quiz-result-sub">${perfect ? "100% — you know every detail of us." : "Close enough — I still adore you."}</p>
+            <button type="button" class="btn btn-ghost" id="retryQuizBtn">Play quiz again</button>
+          `;
+          if (perfect) {
+            fireHeartConfetti(window.innerWidth / 2, window.innerHeight / 2, 70);
+          }
+          $("#retryQuizBtn").addEventListener("click", () => {
+            idx = 0;
+            score = 0;
+            renderQuiz();
+          });
+          return;
+        }
+
+        const qObj = CONFIG.quiz[idx];
+        const prevRatio = idx / total;
+        const nextRatio = (idx + 1) / total;
+
+        panel.innerHTML = `
+          <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizFill" style="transform:scaleX(${prevRatio})"></div></div>
+          <h3 class="quiz-q">${qObj.q}</h3>
+          <div class="quiz-options">
+            ${qObj.options
+              .map((opt, k) => `<button type="button" class="quiz-opt" style="--opt-i:${k}" data-opt="${k}">${opt}</button>`)
+              .join("")}
+          </div>
+        `;
+
+        requestAnimationFrame(() => {
+          const fill = $("#quizFill");
+          if (fill) fill.style.transform = `scaleX(${nextRatio})`;
+        });
+
+        const buttons = panel.querySelectorAll(".quiz-opt");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            buttons.forEach((b) => (b.disabled = true));
+            const chosen = Number(btn.dataset.opt);
+            if (chosen === qObj.answer) {
+              btn.classList.add("is-correct");
+              score++;
+            } else {
+              btn.classList.add("is-wrong");
+              buttons[qObj.answer].classList.add("is-correct");
+            }
+            setTimeout(() => {
+              idx++;
+              renderQuiz();
+            }, 1050);
+          });
+        });
+      }
+
+      renderQuiz();
+    })();
+
+    /* ============ 6. CATCH THE HEARTS MINI-GAME ============ */
+    (() => {
+      const canvas = $("#heartsGame");
+      const ctx = canvas.getContext("2d");
+      const scoreEl = $("#gameScore");
+      const timerEl = $("#gameTimer");
+      const startBtn = $("#startGameBtn");
+
+      let width = 0;
+      let height = 0;
+      let basketX = 0;
+      let running = false;
+      let score = 0;
+      let timeLeft = 20;
+      let items = [];
+      let spawnTimer = 0;
+      let lastTime = 0;
+      let countdownId = null;
+
+      function resizeGame() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (basketX === 0 || basketX > width) basketX = width / 2;
+      }
+
+      resizeGame();
+      window.addEventListener("resize", resizeGame);
+
+      function updateBasket(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        basketX = Math.max(38, Math.min(width - 38, clientX - rect.left));
+      }
+
+      canvas.addEventListener("pointermove", (e) => updateBasket(e.clientX));
+      canvas.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        updateBasket(e.clientX);
+      }, { passive: false });
+
+      function gameLoop(now) {
+        const dt = lastTime ? Math.min(0.04, (now - lastTime) / 1000) : 0;
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (running) {
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) {
+            const isGold = Math.random() < 0.16;
+            items.push({
+              x: 24 + Math.random() * Math.max(20, width - 48),
+              y: -24,
+              size: isGold ? 22 : 17 + Math.random() * 9,
+              vy: (isGold ? 190 : 125) + Math.random() * 125,
+              gold: isGold
+            });
+            spawnTimer = 0.34;
+          }
+
+          const remaining = [];
+          for (const item of items) {
+            item.y += item.vy * dt;
+            const caught = item.y >= height - 48 && item.y <= height - 10 && Math.abs(item.x - basketX) < 46;
+            if (caught) {
+              score += item.gold ? 3 : 1;
+              scoreEl.textContent = String(score);
+            } else if (item.y < height + 30) {
+              remaining.push(item);
+            }
+          }
+          items = remaining;
+        }
+
+        // Draw falling hearts
+        for (const item of items) {
+          ctx.fillStyle = item.gold ? "#f6d6a8" : "#ff5d8f";
+          drawHeartPath(ctx, item.x, item.y, item.size);
+          ctx.fill();
+        }
+
+        // Draw basket
+        ctx.fillStyle = "rgba(252, 244, 235, 0.92)";
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(basketX - 38, height - 28, 76, 14, 7);
+        } else {
+          ctx.rect(basketX - 38, height - 28, 76, 14);
+        }
+        ctx.fill();
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      requestAnimationFrame(gameLoop);
+
+      startBtn.addEventListener("click", () => {
+        score = 0;
+        timeLeft = 20;
+        items = [];
+        spawnTimer = 0;
+        running = true;
+        scoreEl.textContent = "0";
+        timerEl.textContent = "20";
+        startBtn.textContent = "Playing…";
+        startBtn.disabled = true;
+
+        clearInterval(countdownId);
+        countdownId = setInterval(() => {
+          timeLeft--;
+          timerEl.textContent = String(Math.max(0, timeLeft));
+          if (timeLeft <= 0) {
+            clearInterval(countdownId);
+            running = false;
+            startBtn.disabled = false;
+            startBtn.textContent = "Play again";
+            showToast(`You caught ${score} hearts ♥`);
+            if (score >= 15) {
+              fireHeartConfetti(window.innerWidth / 2, window.innerHeight / 2, 55);
+            }
+          }
+        }, 1000);
+      });
+    })();
+
+    /* ============ 7. THE QUESTION (DODGING & SHRINKING NO / GROWING YES) ============ */
+    (() => {
+      const stage = $("#questionStage");
+      const yesBtn = $("#yesBtn");
+      const noBtn = $("#noBtn");
+      const keepsake = $("#keepsakeSection");
+
+      let noAttempts = 0;
+      let noScale = 1;
+      let tx = 0;
+      let ty = 0;
+      let rot = 0;
+
+      function applyTransforms() {
+        const yesScale = Math.min(2.1, 1 + noAttempts * 0.14);
+        yesBtn.style.transform = `scale(${yesScale})`;
+        noBtn.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${noScale})`;
+      }
+
+      function dodgeNo(isClick) {
+        if (noBtn.classList.contains("is-gone")) return;
+
+        noAttempts++;
+        const rect = stage.getBoundingClientRect();
+        const maxX = Math.max(60, Math.min(rect.width * 0.38, 160));
+        const maxY = 75;
+        tx = (Math.random() * 2 - 1) * maxX;
+        ty = (Math.random() * 2 - 1) * maxY;
+        rot = (Math.random() * 2 - 1) * 26;
+
+        const textIdx = Math.min(noAttempts - 1, CONFIG.noTexts.length - 1);
+        noBtn.textContent = CONFIG.noTexts[textIdx];
+
+        if (isClick) {
+          noScale = Math.max(0, Number((noScale - 0.22).toFixed(2)));
+        } else {
+          noScale = Math.max(0.28, Number((noScale - 0.1).toFixed(2)));
+        }
+
+        if (noScale <= 0.15) {
+          noScale = 0;
+          noBtn.classList.add("is-gone");
+          noBtn.setAttribute("tabindex", "-1");
+          noBtn.setAttribute("aria-hidden", "true");
+        }
+
+        applyTransforms();
+      }
+
+      noBtn.addEventListener("pointerenter", () => {
+        if (isHoverDevice) dodgeNo(false);
+      });
+
+      noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        dodgeNo(true);
+      });
+
+      yesBtn.addEventListener("click", () => {
+        const r = yesBtn.getBoundingClientRect();
+        fireHeartConfetti(r.left + r.width / 2, r.top + r.height / 2, 110);
+
+        const points = [
+          [0.2, 0.45, 220],
+          [0.8, 0.45, 380],
+          [0.5, 0.28, 560],
+          [0.28, 0.24, 740],
+          [0.72, 0.24, 900]
+        ];
+        points.forEach(([px, py, delay]) => {
+          setTimeout(() => {
+            fireHeartConfetti(window.innerWidth * px, window.innerHeight * py, 75);
+          }, delay);
+        });
+
+        keepsake.classList.add("is-visible");
+        setTimeout(() => {
+          keepsake.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }, 720);
+      });
+    })();
+
+    /* ============ 8. KEEPSAKE QR ============ */
+    (() => {
+      const canvas = $("#qrCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function renderQr() {
+        ctx.fillStyle = "#fcf4eb";
+        ctx.fillRect(0, 0, 420, 420);
+
+        if (typeof qrcode === "undefined") {
+          ctx.fillStyle = "#210917";
+          ctx.font = "18px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("QR generator offline", 210, 210);
+          return;
+        }
+
+        const qr = qrcode(0, "M");
+        qr.addData(SITE_URL);
+        qr.make();
+
+        const count = qr.getModuleCount();
+        const tile = Math.floor(372 / count);
+        const offset = Math.floor((420 - tile * count) / 2);
+
+        ctx.fillStyle = "#1b0a14";
+        for (let row = 0; row < count; row++) {
+          for (let col = 0; col < count; col++) {
+            if (qr.isDark(row, col)) {
+              ctx.fillRect(offset + col * tile, offset + row * tile, tile, tile);
+            }
+          }
+        }
+      }
+
+      if (document.readyState === "complete") {
+        renderQr();
+      } else {
+        window.addEventListener("load", renderQr);
+      }
+
+      $("#saveQrBtn").addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.download = "avikaa-valentine-qr.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("QR keepsake saved ♥");
+      });
+
+      $("#copyLinkBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(SITE_URL);
+          showToast("Link copied ♥");
+        } catch {
+          showToast("Could not copy — please copy from address bar");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
